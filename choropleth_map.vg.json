@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "width": 1000,
   "height": 600,
   "projection": {"type": "equalEarth"},
@@ -66,14 +66,20 @@
         },
         "tooltip": [
           {"field": "properties.name", "type": "nominal", "title": "State"},
-          {
-            "field": "HousePrice",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Relative House Price (%)"
-          },
+          {"field": "HousePrice", "type": "quantitative", "format": ".2f", "title": "Relative House Price (%)"},
           {"field": "Price_Level", "type": "nominal", "title": "Price Category"}
-        ]
+        ],
+        "opacity": {
+          "condition": {"selection": "price_sel", "value": 1},
+          "value": 0.2
+        }
+      },
+      "selection": {
+        "price_sel": {
+          "type": "multi",
+          "fields": ["Price_Level"],
+          "bind": "legend"
+        }
       }
     }
   ]
