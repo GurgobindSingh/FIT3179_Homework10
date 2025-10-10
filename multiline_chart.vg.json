@@ -3,18 +3,12 @@
   "width": 900,
   "height": 500,
   "data": {
-    "url": "https://raw.githubusercontent.com/USERNAME/REPO/BRANCH/household_income.csv",
+    "url": "https://raw.githubusercontent.com/GurgobindSingh/FIT3179_Homework10/main/household_income.csv",
     "format": {"type": "csv"}
   },
-  "transform": [
-    {
-      "fold": ["income_mean", "income_median"],
-      "as": ["IncomeType", "IncomeValue"]
-    }
-  ],
   "params": [
     {
-      "name": "IncomeChoice",
+      "name": "IncomeField",   
       "bind": {
         "input": "select",
         "options": ["income_mean", "income_median"],
@@ -39,43 +33,16 @@
     }
   ],
   "transform": [
-    {"filter": "datum.IncomeType == IncomeChoice"},
     {
-      "filter": "StateSelect == 'All' || datum.state == StateSelect"
-    }
-  ],
-  "layer": [
-    {
-      "mark": {"type": "line", "point": true},
-      "encoding": {
-        "x": {"field": "year", "type": "ordinal", "title": "Year"},
-        "y": {"field": "IncomeValue", "type": "quantitative", "title": "Household Income (RM)"},
-        "color": {"field": "state", "type": "nominal", "title": "State"}
-      }
+      "calculate": "datum[IncomeField]",
+      "as": "IncomeValue"
     },
-    {
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 5,
-        "dy": -5,
-        "fontSize": 12,
-        "color": "red"
-      },
-      "encoding": {
-        "x": {"field": "year", "type": "ordinal"},
-        "y": {"field": "IncomeValue", "type": "quantitative"},
-        "text": {"field": "annotation"}
-      },
-      "transform": [
-        {
-          "filter": "datum.year == 2020 && datum.state == 'Selangor' && datum.IncomeType == IncomeChoice"
-        },
-        {
-          "calculate": "'Dip in 2020 (COVID Impact)'",
-          "as": "annotation"
-        }
-      ]
-    }
-  ]
+    {"filter": "StateSelect == 'All' || datum.state == StateSelect"}
+  ],
+  "mark": {"type": "line", "point": true},
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": "Year"},
+    "y": {"field": "IncomeValue", "type": "quantitative", "title": "Household Income (RM)"},
+    "color": {"field": "state", "type": "nominal", "title": "State"}
+  }
 }
