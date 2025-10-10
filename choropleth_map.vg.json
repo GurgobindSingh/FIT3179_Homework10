@@ -2,6 +2,12 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "width": 1000,
   "height": 600,
+  "title": {
+    "text": "Malaysia House Prices by State (% of National Total), 2022",
+    "fontSize": 20,
+    "fontWeight": "bold",
+    "anchor": "start"
+  },
   "projection": {"type": "equalEarth"},
 
   "layer": [

@@ -6,6 +6,12 @@
     "url": "https://raw.githubusercontent.com/GurgobindSingh/FIT3179_Homework10/main/household_income.csv",
     "format": {"type": "csv"}
   },
+  "title": {
+    "text": "Household Income in Malaysia by State (2012–2022)",
+    "fontSize": 18,
+    "anchor": "start",
+    "fontWeight": "bold"
+  },
   "params": [
     {
       "name": "IncomeField",   
