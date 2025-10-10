@@ -1,0 +1,81 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 900,
+  "height": 500,
+  "data": {
+    "url": "https://raw.githubusercontent.com/USERNAME/REPO/BRANCH/household_income.csv",
+    "format": {"type": "csv"}
+  },
+  "transform": [
+    {
+      "fold": ["income_mean", "income_median"],
+      "as": ["IncomeType", "IncomeValue"]
+    }
+  ],
+  "params": [
+    {
+      "name": "IncomeChoice",
+      "bind": {
+        "input": "select",
+        "options": ["income_mean", "income_median"],
+        "labels": ["Mean Income", "Median Income"],
+        "name": "Select Income Type: "
+      },
+      "value": "income_mean"
+    },
+    {
+      "name": "StateSelect",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All",
+          "Johor", "Kedah", "Kelantan", "Melaka", "Negeri Sembilan",
+          "Pahang", "Perak", "Perlis", "Pulau Pinang", "Sabah",
+          "Sarawak", "Selangor", "Terengganu", "Kuala Lumpur"
+        ],
+        "name": "Select State: "
+      },
+      "value": "All"
+    }
+  ],
+  "transform": [
+    {"filter": "datum.IncomeType == IncomeChoice"},
+    {
+      "filter": "StateSelect == 'All' || datum.state == StateSelect"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {"type": "line", "point": true},
+      "encoding": {
+        "x": {"field": "year", "type": "ordinal", "title": "Year"},
+        "y": {"field": "IncomeValue", "type": "quantitative", "title": "Household Income (RM)"},
+        "color": {"field": "state", "type": "nominal", "title": "State"}
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -5,
+        "fontSize": 12,
+        "color": "red"
+      },
+      "encoding": {
+        "x": {"field": "year", "type": "ordinal"},
+        "y": {"field": "IncomeValue", "type": "quantitative"},
+        "text": {"field": "annotation"}
+      },
+      "transform": [
+        {
+          "filter": "datum.year == 2020 && datum.state == 'Selangor' && datum.IncomeType == IncomeChoice"
+        },
+        {
+          "calculate": "'Dip in 2020 (COVID Impact)'",
+          "as": "annotation"
+        }
+      ]
+    }
+  ]
+}
