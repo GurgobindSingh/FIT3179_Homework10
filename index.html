@@ -38,7 +38,7 @@
   <div class="viz-container" id="choropleth_map"></div>
 
   <!-- Multi-line Chart -->
-  <div class="viz-container" id="multiline_chart"></div>
+  <div class="viz-container" id="bar_chart"></div>
 
   <script type="text/javascript">
     // Choropleth Map
@@ -47,7 +47,6 @@
       renderer: "canvas"
     }).catch(console.error);
 
-    // Multi-line Chart
     vegaEmbed('#bar_chart', "bar_chart.vg.json", {
       actions: false,
       renderer: "canvas"
