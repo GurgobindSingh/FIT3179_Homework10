@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Malaysia House Prices Map</title>
+  <title>Housing Affordability in Malaysia</title>
 
   <!-- Import Vega & Vega-Lite -->
   <script src="https://cdn.jsdelivr.net/npm/vega@5.29.0"></script>
@@ -12,7 +12,7 @@
   <style>
     body {
       font-family: "Times New Roman", serif;
-      text-align: center; /* centers the title */
+      text-align: center;
       margin: 0;
       padding: 0;
     }
@@ -23,29 +23,34 @@
       font-size: 32px;
     }
 
-    #choropleth_map {
-      margin: 0 auto; /* centers the map */
+    .viz-container {
+      margin: 0 auto;
       width: 1000px;
-      height: 1000px;
-      padding: 0;
+      padding: 20px 0;
     }
   </style>
 </head>
 <body>
 
-  <h1>Malaysia House Prices by State (% of National Total), 2022</h1>
+  <h1>Housing Affordability in Malaysia</h1>
 
-  <div id="choropleth_map"></div>
+  <!-- Choropleth Map -->
+  <div class="viz-container" id="choropleth_map"></div>
+
+  <!-- Multi-line Chart -->
+  <div class="viz-container" id="multiline_chart"></div>
 
   <script type="text/javascript">
-
-    var spec2 = "choropleth_map.vg.json";  
-
-    vegaEmbed('#choropleth_map', spec2, {
-      actions: false,  
+    // Choropleth Map
+    vegaEmbed('#choropleth_map', "choropleth_map.vg.json", {
+      actions: false,
       renderer: "canvas"
-    }).then(function(result) {
+    }).catch(console.error);
 
+    // Multi-line Chart
+    vegaEmbed('#bar_chart', "bar_chart.vg.json", {
+      actions: false,
+      renderer: "canvas"
     }).catch(console.error);
   </script>
 
